@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c72">
+<title>VenteMada — Achetez et vendez à Madagascar</title>
+<style>
+:root{--blue:#123c72;--orange:#f28c28;--bg:#f4f7fb;--ink:#17243a;--muted:#65738a}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--blue);color:white;padding:16px max(16px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:24px;font-weight:850;letter-spacing:-.6px}.brand span{color:#ffb45f}
+header small{display:block;color:#dce8f8;font-size:12px;font-weight:500}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--orange);color:#1b2432;font-weight:750;cursor:pointer}
+button.secondary{background:#e9eff8;color:var(--blue)}button.dark{background:var(--blue);color:white}
+main{max-width:1100px;margin:auto;padding:20px 16px}
+.hero{background:linear-gradient(120deg,#123c72,#2368a6);color:white;border-radius:18px;padding:26px 22px;margin-bottom:18px}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,36px)}.hero p{margin:0 0 18px;color:#e0edff}
+.search{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5deea;border-radius:10px;background:white;font:inherit;color:var(--ink)}
+.panel{background:white;border:1px solid #e3eaf3;border-radius:15px;padding:16px;margin:16px 0}
+h2{font-size:20px;margin:0 0 13px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.card{background:white;border:1px solid #e1e8f1;border-radius:14px;overflow:hidden}
+.photo{height:135px;background:#eaf0f7;display:grid;place-items:center;font-size:44px}
+.cardbody{padding:12px}.price{font-weight:850;color:var(--blue);font-size:18px}.meta{font-size:12px;color:var(--muted);margin:5px 0 10px}
+.card h3{font-size:15px;margin:0 0 5px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}
+.notice{font-size:13px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.search{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">Vente<span>Mada</span><small>Achetez et vendez partout à Madagascar</small></div><button onclick="showForm()">＋ Déposer une annonce</button></header>
+<main>
+<section class="hero"><h1>Trouvez ce que vous cherchez.</h1><p>Des annonces près de chez vous, dans les 23 régions de Madagascar.</p>
+<div class="search"><input id="q" placeholder="Que recherchez-vous ?"><select id="regionSearch"><option value="">Toutes les régions</option></select><button onclick="render()">Rechercher</button></div></section>
+<div class="tabs"><button class="dark" onclick="showSection('listings')">Annonces</button><button class="secondary" onclick="showForm()">Déposer une annonce</button><button class="secondary" onclick="showSection('mine')">Mes annonces</button></div>
+<section id="listings">
+<div class="panel"><h2>Filtrer les annonces</h2><div class="filters"><select id="categoryFilter" onchange="render()"><option value="">Toutes les catégories</option><option>Téléphones & informatique</option><option>Véhicules</option><option>Immobilier</option><option>Maison & meubles</option><option>Vêtements & chaussures</option><option>Agriculture</option><option>Matériel professionnel</option><option>Autres</option></select><select id="regionFilter" onchange="render()"><option value="">Toutes les régions</option></select></div></div>
+<h2>Dernières annonces</h2><div id="cards" class="grid"></div><p id="empty" class="notice hidden">Aucune annonce trouvée. Soyez le premier à publier !</p>
+</section>
+<section id="formSection" class="panel hidden"><h2>Déposer une annonce</h2><p class="notice">Prototype de démonstration : les annonces sont enregistrées uniquement sur cet appareil.</p>
+<form id="adForm" class="formgrid">
+<input id="title" required maxlength="70" placeholder="Titre de l'annonce">
+<input id="price" required type="number" min="0" placeholder="Prix en ariary (Ar)">
+<select id="category" required><option value="">Choisir une catégorie</option><option>Téléphones & informatique</option><option>Véhicules</option><option>Immobilier</option><option>Maison & meubles</option><option>Vêtements & chaussures</option><option>Agriculture</option><option>Matériel professionnel</option><option>Autres</option></select>
+<select id="region" required></select>
+<input id="city" required placeholder="Ville / Commune">
+<input id="phone" required placeholder="Téléphone ou WhatsApp">
+<textarea id="description" class="wide" required rows="3" placeholder="Décrivez votre produit"></textarea>
+<input id="photo" class="wide" type="file" accept="image/*">
+<button class="wide" type="submit">Publier l'annonce</button>
+</form></section>
+<section id="mine" class="panel hidden"><h2>Mes annonces sur cet appareil</h2><div id="myCards" class="grid"></div><p class="notice">Les données sont locales à ce navigateur. Elles ne sont pas visibles par les autres utilisateurs.</p></section>
+<div class="panel"><h2>Les 23 régions couvertes</h2><p class="notice">Analamanga · Vakinankaratra · Itasy · Bongolava · Haute Matsiatra · Amoron'i Mania · Vatovavy · Fitovinany · Atsimo-Atsinanana · Atsinanana · Analanjirofo · Alaotra-Mangoro · Boeny · Sofia · Betsiboka · Melaky · Menabe · Atsimo-Andrefana · Androy · Anosy · Ihorombe · Diana · Sava.</p></div>
+</main>
+<footer>VenteMada — Prototype initial. Vérifiez les produits et les vendeurs avant toute transaction.</footer>
+<script>
+const regions=["Analamanga","Vakinankaratra","Itasy","Bongolava","Haute Matsiatra","Amoron'i Mania","Vatovavy","Fitovinany","Atsimo-Atsinanana","Atsinanana","Analanjirofo","Alaotra-Mangoro","Boeny","Sofia","Betsiboka","Melaky","Menabe","Atsimo-Andrefana","Androy","Anosy","Ihorombe","Diana","Sava"];
+const demo=[
+{title:"Smartphone Android en bon état",price:420000,category:"Téléphones & informatique",region:"Analamanga",city:"Antananarivo",phone:"034 00 000 00",description:"Téléphone de démonstration, bon état.",emoji:"📱"},
+{title:"Moto d'occasion",price:1850000,category:"Véhicules",region:"Atsinanana",city:"Toamasina",phone:"032 00 000 00",description:"Annonce fictive de démonstration.",emoji:"🏍️"},
+{title:"Table en bois",price:150000,category:"Maison & meubles",region:"Haute Matsiatra",city:"Fianarantsoa",phone:"033 00 000 00",description:"Meuble de démonstration.",emoji:"🪑"}
+];
+const load=()=>JSON.parse(localStorage.getItem("ventemada_ads")||"[]");
+const save=x=>localStorage.setItem("ventemada_ads",JSON.stringify(x));
+const all=()=>[...load(),...demo];
+function fillRegions(){["regionSearch","regionFilter","region"].forEach(id=>{let el=document.getElementById(id);regions.forEach(r=>{let o=document.createElement("option");o.value=r;o.textContent=r;el.appendChild(o)})})}
+function money(n){return Number(n).toLocaleString("fr-FR")+" Ar"}
+function card(a,idx,own=false){let d=document.createElement("article");d.className="card";d.innerHTML=`<div class="photo">${a.emoji||"📦"}</div><div class="cardbody"><h3></h3><div class="price">${money(a.price)}</div><div class="meta">${a.city}, ${a.region} · ${a.category}</div><p class="notice"></p><div class="actions"><button class="dark contact">Contacter</button>${own?'<button class="secondary delete">Supprimer</button>':""}</div></div>`;d.querySelector("h3").textContent=a.title;d.querySelector("p").textContent=a.description;d.querySelector(".contact").onclick=()=>{let p=(a.phone||"").replace(/\s/g,"");if(p)location.href="https://wa.me/261"+p.replace(/^0/,"")+"?text="+encodeURIComponent("Bonjour, je suis intéressé(e) par : "+a.title);else alert("Aucun contact fourni.")};if(own)d.querySelector(".delete").onclick=()=>{let x=load();x.splice(idx,1);save(x);render();showSection("mine")};return d}
+function render(){let q=document.getElementById("q").value.toLowerCase(),r=document.getElementById("regionSearch").value||document.getElementById("regionFilter").value,c=document.getElementById("categoryFilter").value;let a=all().filter(x=>(!q||(x.title+" "+x.description+" "+x.category).toLowerCase().includes(q))&&(!r||x.region===r)&&(!c||x.category===c));let el=document.getElementById("cards");el.innerHTML="";a.forEach((x,i)=>el.appendChild(card(x,i)));document.getElementById("empty").classList.toggle("hidden",a.length>0);let mine=load(),m=document.getElementById("myCards");m.innerHTML="";mine.forEach((x,i)=>m.appendChild(card(x,i,true)))}
+function showSection(id){["listings","formSection","mine"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));if(id==="mine")render();window.scrollTo(0,0)}
+function showForm(){showSection("formSection")}
+document.getElementById("adForm").addEventListener("submit",e=>{e.preventDefault();let f=e.target,photo=document.getElementById("photo").files[0];let a={title:title.value,price:price.value,category:category.value,region:region.value,city:city.value,phone:phone.value,description:description.value,emoji:"📦"};let x=load();x.unshift(a);save(x);f.reset();alert("Annonce enregistrée sur cet appareil !");showSection("mine")});
+fillRegions();render();
+</script>
+</body></html>
