@@ -1,0 +1,11 @@
+{
+  "name": "VenteMADA",
+  "short_name": "VenteMADA",
+  "description": "Marketplace malgache pour acheter et vendre dans les 23 régions.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#166534",
+  "lang": "fr"
+}
